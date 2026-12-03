@@ -14,6 +14,9 @@ var breaks = [];
 
 function updateNav() {
 
+  // This layout may omit the theme's top navigation entirely.
+  if (!$nav.length || !$vlinks.length || !$vlinks.children().length) return;
+
   var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
 
   // The visible list is overflowing the nav
