@@ -251,7 +251,7 @@ author_profile: true
     const displayText = (value = "") => {
       const text = String(value);
       const punctuation = /[\u3400-\u9fff]/.test(text)
-        ? text.replace(/,\s*/g, "，").replace(/:\s*/g, "：").replace(/;\s*/g, "；").replace(/\.\s*/g, "。").replace(/\s*\/\s*/g, "／").replace(/\(\s*/g, "（").replace(/\s*\)/g, "）")
+        ? text.replace(/,(?!\d)\s*/g, "，").replace(/:(?!\d)\s*/g, "：").replace(/;\s*/g, "；").replace(/(?<!\d)\.\s*/g, "。").replace(/\s*\/\s*/g, "／").replace(/\(\s*/g, "（").replace(/\s*\)/g, "）")
         : text;
       return escapeHtml(punctuation);
     };
