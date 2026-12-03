@@ -293,9 +293,6 @@ author_profile: true
           { label: "反切", value: record.fanqie || "—" },
           { label: "古音", value: record.ancient || "—" },
         ],
-        // Unihan's kDefinition is English. Do not present it as a verified
-        // Chinese dictionary definition; retain it in the source data for
-        // future editorial work instead.
         definitions: ["现代汉语释义尚待校订；可参阅下方字书内容及资料来源。"],
         variants: record.variants || [],
         shuowen: { text: "本字的《说文解字》正文待校订。" },
@@ -419,9 +416,6 @@ author_profile: true
         )),
         definitions: detailed.definitions?.length ? detailed.definitions : entry.definitions,
       };
-      // CJK Basic has a newer, dedicated classical layer.  The 273 General
-      // Standard characters outside Basic instead rely on this clean 8105
-      // layer, which has already excluded corrupted source strings.
       if (isBasicEntry) return merged;
       return {
         ...merged,
@@ -616,7 +610,6 @@ author_profile: true
         const selectedCharacter = requestedCharacter
           || (requestedSet ? choose(await poolFor(requestedSet)) : "")
           || (requestedSet ? "" : "瘴");
-        // These early relation-only samples must not hide the fuller dictionary records.
         const sampleEntry = ["障", "嗽", "嗍"].includes(selectedCharacter) ? null : data.entries[selectedCharacter];
         const baseEntry = sampleEntry || await loadBasicEntry(selectedCharacter);
         const entry = !baseEntry
