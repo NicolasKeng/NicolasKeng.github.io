@@ -1,2 +1,4 @@
 _site/
+tools/__pycache__/
+*.pyc
 

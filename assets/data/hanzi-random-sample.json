@@ -1,0 +1,446 @@
+{
+  "version": "2026-11-11-sample-1",
+  "base": "Unicode Unihan 18.0.0",
+  "entries": {
+    "瘴": {
+      "character": "瘴",
+      "codepoint": "U+7634",
+      "ids": "⿸疒章",
+      "categories": [
+        "CJK Basic",
+        "二级字",
+        "8105：6158",
+        "16画"
+      ],
+      "readings": [
+        {
+          "label": "普通话",
+          "value": "zhàng"
+        },
+        {
+          "label": "反切",
+          "value": "之亮切"
+        },
+        {
+          "label": "古音",
+          "value": "chriɑng"
+        }
+      ],
+      "definitions": [
+        "瘴气. 旧时对南方山林间湿热蒸郁, 被认为足以致病之气的称呼.",
+        "瘴疠, 热病. 古书中也泛指由瘴气引起的疫病或地方性疾病."
+      ],
+      "variants": [
+        {
+          "character": "㢓",
+          "relation": "异体"
+        },
+        {
+          "character": "障",
+          "relation": "相关字形"
+        },
+        {
+          "character": "𩅈",
+          "relation": "异体"
+        }
+      ],
+      "shuowen": {
+        "text": "《说文解字》未收“瘴”字头."
+      },
+      "kangxi": {
+        "lines": [
+          "《广韵》《集韵》《韵会》：之亮切，音障。",
+          "《玉篇》：瘴，疠也。",
+          "《广韵》：热病。",
+          "《正字通》：中山川厉气成疾也。",
+          "《陆游·避暑漫抄》：岭南或见异物从空坠，始如彈丸，渐如車輪，遂四散，人中之即病，谓之瘴母。"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Unicode Unihan 18.0.0",
+          "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+          "note": "码位, 普通话, 粤语, 反切, 基础义项, 规范字表编号"
+        },
+        {
+          "label": "教育部《异体字字典》: 瘴",
+          "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=-29011",
+          "note": "㢓的异体关系和字形文献"
+        },
+        {
+          "label": "汉典: 瘴",
+          "url": "https://www.zdic.net/hant/%E7%98%B4",
+          "note": "《康熙字典》条目及障, 㢓, 𩅈关系复核"
+        }
+      ]
+    },
+    "瘵": {
+      "character": "瘵",
+      "codepoint": "U+7635",
+      "ids": "⿸疒祭",
+      "categories": [
+        "CJK Basic",
+        "二级字",
+        "8105：6157",
+        "16画"
+      ],
+      "readings": [
+        {
+          "label": "普通话",
+          "value": "zhài"
+        },
+        {
+          "label": "反切",
+          "value": "侧介切、侧界切"
+        },
+        {
+          "label": "古音",
+          "value": "jì、zhì"
+        }
+      ],
+      "definitions": [
+        "疾病. 《说文解字》和《尔雅》均训为“病也”.",
+        "虚弱, 身体衰弱.",
+        "痛苦, 疾苦. 如《诗經·大雅·瞻卬》“士民其瘵”.",
+        "灾害, 凋敝.",
+        "肺结核, 常见于“癆瘵”."
+      ],
+      "variants": [
+        {
+          "character": "𤸍",
+          "relation": "异体"
+        }
+      ],
+      "shuowen": {
+        "text": "瘵, 病也. 从疒, 祭声. 侧介切."
+      },
+      "kangxi": {
+        "lines": [
+          "《唐韵》：侧介切。《集韵》：侧界切。《正韵》：侧卖切，音𨝋。",
+          "《说文》：劳病也。",
+          "《广韵》：病也。",
+          "《诗·小雅》：上帝甚蹈，无自瘵焉。《传》：瘵，病也。",
+          "《战國策》：上天甚神，无自瘵也。《注》：瘵，病也。",
+          "《木華·海賦》：为凋为瘵。",
+          "又《集韵》：侧例切，音际。病也。《诗·无自瘵焉郑箋》：瘵，接也，音际。正义曰：郑读为交际之际，故云接也。",
+          "又《集韵》：征例切，音制。引縱病也。"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Unicode Unihan 18.0.0",
+          "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+          "note": "码位, 普通话, 粤语, 反切, 基础义项, 规范字表编号"
+        },
+        {
+          "label": "教育部《异体字字典》: 瘵",
+          "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=64298",
+          "note": "《说文》释形, 5项释义和异体字形"
+        },
+        {
+          "label": "汉典: 瘵",
+          "url": "https://www.zdic.net/hant/%E7%98%B5",
+          "note": "《康熙字典》和《说文解字》条目复核"
+        }
+      ]
+    },
+    "瘶": {
+      "character": "瘶",
+      "codepoint": "U+7636",
+      "ids": "⿸疒欶",
+      "categories": [
+        "CJK Basic",
+        "纲外",
+        "16画"
+      ],
+      "readings": [
+        {
+          "label": "普通话",
+          "value": "sòu"
+        },
+        {
+          "label": "反切",
+          "value": "苏奏切"
+        },
+        {
+          "label": "古音",
+          "value": "—"
+        }
+      ],
+      "definitions": [
+        "咳嗽.",
+        "咳出, 咯出痰液. 字书多以“欬瘶”释之.",
+        "同“嗽”. 现代整理中通常把瘶列为嗽的异体."
+      ],
+      "variants": [
+        {
+          "character": "嗽",
+          "relation": "正字"
+        },
+        {
+          "character": "嗍",
+          "relation": "异体"
+        }
+      ],
+      "shuowen": {
+        "text": "《说文解字》未单收“瘶”字头. 段玉裁在“欬”字下注称: 许书以欶包嗽. 口部无嗽. 俗又作瘶."
+      },
+      "kangxi": {
+        "lines": [
+          "《广韵》：苏奏切。《集韵》：先奏切，音嗽。",
+          "欬瘶也。与口部嗽同。"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Unicode Unihan 18.0.0",
+          "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+          "note": "码位, 普通话, 粤语, 反切, 基础义项和嗽的异体关系"
+        },
+        {
+          "label": "教育部《异体字字典》: 瘶 (嗽)",
+          "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=6834&la=0",
+          "note": "瘶, 嗽, 嗍的异体关系及文献依据"
+        },
+        {
+          "label": "汉典: 瘶",
+          "url": "https://www.zdic.net/hant/%E7%98%B6",
+          "note": "《康熙字典》条目复核"
+        }
+      ]
+    },
+    "㢓": {
+      "character": "㢓",
+      "codepoint": "U+3893",
+      "ids": "⿸广章",
+      "categories": [
+        "CJK Ext A",
+        "异体样本"
+      ],
+      "readings": [
+        {
+          "label": "普通话",
+          "value": "zhàng"
+        }
+      ],
+      "definitions": [
+        "在瘴毒, 热病义下为“瘴”的异体.",
+        "在其他字音和语境中还可能是“墇”或“障”的异体, 不应一概并入瘴字条."
+      ],
+      "variants": [
+        {
+          "character": "瘴",
+          "relation": "正字"
+        }
+      ],
+      "shuowen": {
+        "text": "《说文解字》未单收该字头."
+      },
+      "kangxi": {
+        "text": "当前样本不另录独立《康熙字典》字头; 参见瘴字条及教育部异体字研订说明."
+      },
+      "sources": [
+        {
+          "label": "教育部《异体字字典》: 㢓",
+          "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=-29011",
+          "note": "异体关系和字形文献"
+        }
+      ]
+    },
+    "障": {
+      "character": "障",
+      "codepoint": "U+969C",
+      "ids": "⿰阝章",
+      "categories": [
+        "CJK Basic",
+        "独立常用字",
+        "相关字形样本"
+      ],
+      "readings": [
+        {
+          "label": "普通话",
+          "value": "zhàng"
+        }
+      ],
+      "definitions": [
+        "本义及现代常用义为阻隔, 阻碍等.",
+        "部分辞书把障列在瘴的异体字形中; 只在相应历史用例中建立关系, 不把两个字的全部义项合并."
+      ],
+      "variants": [
+        {
+          "character": "瘴",
+          "relation": "相关字形"
+        }
+      ],
+      "shuowen": {
+        "text": "本页暂不展开“障”的独立《说文解字》条目."
+      },
+      "kangxi": {
+        "text": "本页暂不展开“障”的独立《康熙字典》条目."
+      },
+      "sources": [
+        {
+          "label": "汉典: 瘴",
+          "url": "https://www.zdic.net/hant/%E7%98%B4",
+          "note": "瘴字页所列相关异体"
+        }
+      ]
+    },
+    "𩅈": {
+      "character": "𩅈",
+      "codepoint": "U+29148",
+      "ids": "⿱雨章",
+      "categories": [
+        "CJK Ext B",
+        "异体关系样本"
+      ],
+      "readings": [
+        {
+          "label": "普通话",
+          "value": "zhàng"
+        }
+      ],
+      "definitions": [
+        "部分辞书列作“瘴”的异体字形."
+      ],
+      "variants": [
+        {
+          "character": "瘴",
+          "relation": "正字"
+        }
+      ],
+      "shuowen": {
+        "text": "《说文解字》未单收该字头."
+      },
+      "kangxi": {
+        "text": "当前样本不另录独立《康熙字典》字头."
+      },
+      "sources": [
+        {
+          "label": "汉典: 瘴",
+          "url": "https://www.zdic.net/hant/%E7%98%B4",
+          "note": "瘴字页所列异体"
+        }
+      ]
+    },
+    "𤸍": {
+      "character": "𤸍",
+      "codepoint": "U+24E0D",
+      "ids": "异体字形",
+      "categories": [
+        "CJK Ext B",
+        "异体样本"
+      ],
+      "readings": [
+        {
+          "label": "普通话",
+          "value": "zhài"
+        }
+      ],
+      "definitions": [
+        "“瘵”的异体字形."
+      ],
+      "variants": [
+        {
+          "character": "瘵",
+          "relation": "正字"
+        }
+      ],
+      "shuowen": {
+        "text": "参见“瘵”: 病也. 从疒, 祭声. 侧介切."
+      },
+      "kangxi": {
+        "text": "参见“瘵”字条."
+      },
+      "sources": [
+        {
+          "label": "教育部《异体字字典》: 瘵",
+          "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=64298",
+          "note": "异体字形"
+        }
+      ]
+    },
+    "嗽": {
+      "character": "嗽",
+      "codepoint": "U+55FD",
+      "ids": "⿰口欶",
+      "categories": [
+        "CJK Basic",
+        "异体关系样本"
+      ],
+      "readings": [
+        {
+          "label": "普通话",
+          "value": "sòu"
+        }
+      ],
+      "definitions": [
+        "咳嗽; 气管受刺激而排出气体的反射动作."
+      ],
+      "variants": [
+        {
+          "character": "瘶",
+          "relation": "异体"
+        },
+        {
+          "character": "嗍",
+          "relation": "异体"
+        }
+      ],
+      "shuowen": {
+        "text": "《说文解字》口部未单收“嗽”; 段注说明《说文》以“欶”包“嗽”."
+      },
+      "kangxi": {
+        "text": "本页当前只提供异体关系摘要, 完整条目留待全库导入时补齐."
+      },
+      "sources": [
+        {
+          "label": "教育部《异体字字典》: 嗽",
+          "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=6834&la=0",
+          "note": "正字及异体关系"
+        }
+      ]
+    },
+    "嗍": {
+      "character": "嗍",
+      "codepoint": "U+55CD",
+      "ids": "⿰口朔",
+      "categories": [
+        "CJK Basic",
+        "异体关系样本"
+      ],
+      "readings": [
+        {
+          "label": "普通话",
+          "value": "sòu（异体关系）"
+        }
+      ],
+      "definitions": [
+        "在教育部《异体字字典》的对应字组中为“嗽”的异体."
+      ],
+      "variants": [
+        {
+          "character": "嗽",
+          "relation": "正字"
+        },
+        {
+          "character": "瘶",
+          "relation": "异体"
+        }
+      ],
+      "shuowen": {
+        "text": "《说文解字》未单收此异体字头."
+      },
+      "kangxi": {
+        "text": "当前样本不另录独立《康熙字典》字头."
+      },
+      "sources": [
+        {
+          "label": "教育部《异体字字典》: 嗽",
+          "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=6834&la=0",
+          "note": "异体关系"
+        }
+      ]
+    }
+  }
+}

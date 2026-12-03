@@ -147,6 +147,7 @@ exclude:
   - node_modules
   - package.json
   - tmp
+  - tools
   - vendor
 keep_files:
   - .git

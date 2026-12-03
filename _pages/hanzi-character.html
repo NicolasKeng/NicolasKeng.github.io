@@ -1,0 +1,643 @@
+---
+title: "汉字字页"
+permalink: /miscellanies/hanzi-random/character/
+author_profile: true
+---
+
+<style>
+  .hanzi-entry {
+    --hz-accent: #147da8;
+    --hz-ink: #22292d;
+    --hz-muted: #69747a;
+    --hz-line: #dbe3e7;
+    --hz-soft: #f4f7f8;
+    max-width: 55rem;
+  }
+
+  .hanzi-entry__loading { color: var(--hz-muted); }
+
+  .hanzi-entry__hero {
+    display: grid;
+    grid-template-columns: minmax(10rem, 13.5rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: start;
+    padding: 0.5rem 0 2rem;
+    border-bottom: 1px solid var(--hz-line);
+  }
+
+  .hanzi-entry__glyph-panel { text-align: center; }
+
+  .hanzi-entry__glyph {
+    display: block;
+    color: var(--hz-ink);
+    font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+    font-size: clamp(7.5rem, 15vw, 11.5rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .hanzi-entry__codepoint {
+    margin-top: 0.7rem;
+    color: var(--hz-muted);
+    font: 700 0.72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    letter-spacing: 0.06em;
+  }
+
+  .hanzi-entry__copy {
+    padding: 0;
+    border: 0;
+    color: var(--hz-accent);
+    background: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .hanzi-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-top: 0.7rem;
+  }
+
+  .hanzi-entry__tag {
+    padding: 0.2rem 0.45rem;
+    border: 1px solid var(--hz-line);
+    border-radius: 99rem;
+    color: #566067;
+    background: #fff;
+    font: 650 0.7rem/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+
+  .hanzi-entry__summary h2 { margin: 0 0 0.8rem; font-size: 1.05rem; }
+
+  .hanzi-entry__summary-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .hanzi-entry__reroll {
+    flex: 0 0 auto;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--hz-accent);
+    border-radius: 0.3rem;
+    color: var(--hz-accent);
+    background: #fff;
+    font: 700 0.75rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    cursor: pointer;
+  }
+
+  .hanzi-entry__reroll:hover { color: #fff; background: var(--hz-accent); }
+
+  .hanzi-entry__reroll:focus-visible {
+    outline: 3px solid rgba(20, 125, 168, 0.3);
+    outline-offset: 3px;
+  }
+
+  .hanzi-entry__readings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem 1.2rem;
+    margin: 0 0 1.4rem;
+  }
+
+  .hanzi-entry__readings div { padding-bottom: 0.55rem; border-bottom: 1px solid var(--hz-line); }
+
+  .hanzi-entry__readings dt {
+    color: var(--hz-muted);
+    font: 750 0.68rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hanzi-entry__readings dd { margin: 0.15rem 0 0; }
+
+  .hanzi-entry__variant-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.7rem;
+    margin: 0 0 1.55rem;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid var(--hz-line);
+  }
+
+  .hanzi-entry__variant-row dt {
+    flex: 0 0 auto;
+    color: var(--hz-muted);
+    font: 750 0.68rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    letter-spacing: 0.08em;
+  }
+
+  .hanzi-entry__variant-row dd {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.7rem;
+    margin: 0;
+  }
+
+  .hanzi-entry__inline-variant {
+    color: var(--hz-ink);
+    font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+
+  .hanzi-entry__inline-variant:hover { color: var(--hz-accent); text-decoration: underline; }
+  .hanzi-entry__inline-variant em { color: var(--hz-muted); font-family: inherit; font-size: 0.78rem; font-style: normal; }
+  .hanzi-entry__definitions { margin: 0; padding-left: 1.35rem; }
+  .hanzi-entry__definitions li + li { margin-top: 0.45rem; }
+
+  .hanzi-entry__section { padding: 1.8rem 0; border-bottom: 1px solid var(--hz-line); }
+  .hanzi-entry__section h2 { margin: 0 0 0.8rem; font-size: 1.15rem; }
+
+  .hanzi-entry__source-text {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    border-left: 3px solid var(--hz-accent);
+    background: var(--hz-soft);
+    line-height: 1.9;
+  }
+
+  .hanzi-entry__source-lines {
+    padding: 0.85rem 1.1rem;
+    border-left: 3px solid var(--hz-accent);
+    background: var(--hz-soft);
+  }
+
+  .hanzi-entry__source-lines p { margin: 0; line-height: 1.9; }
+  .hanzi-entry__source-lines p + p { margin-top: 0.55rem; }
+
+  .hanzi-entry__note { margin: 0.75rem 0 0; color: var(--hz-muted); font-size: 0.82rem; }
+  .hanzi-entry__sources { margin: 0; padding-left: 1.25rem; }
+  .hanzi-entry__sources li + li { margin-top: 0.35rem; }
+
+  .hanzi-entry__footer { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+
+  .hanzi-entry__error {
+    padding: 1rem;
+    border-left: 3px solid #a65345;
+    background: #faf4f2;
+  }
+
+  @media (max-width: 680px) {
+    .hanzi-entry__hero { grid-template-columns: 1fr; gap: 1.5rem; }
+    .hanzi-entry__glyph { font-size: 8rem; }
+    .hanzi-entry__readings { gap: 0.55rem; }
+  }
+</style>
+
+<div class="hanzi-entry" data-hanzi-entry>
+  <p class="hanzi-entry__loading" data-hanzi-loading>正在载入字条...</p>
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector("[data-hanzi-entry]");
+    if (!root) return;
+
+    const dataUrl = "{{ '/assets/data/hanzi-random-sample.json' | relative_url }}";
+    const basicDataPath = "{{ '/assets/data/hanzi-basic/' | relative_url }}";
+    const extaDataPath = "{{ '/assets/data/hanzi-exta/' | relative_url }}";
+    const lexiconDataPath = "{{ '/assets/data/hanzi-8105/' | relative_url }}";
+    const classicalDataPath = "{{ '/assets/data/hanzi-basic-classical/' | relative_url }}";
+    const extaClassicalDataPath = "{{ '/assets/data/hanzi-exta-classical/' | relative_url }}";
+    const basicManifestUrl = `${basicDataPath}manifest.json`;
+    const extaManifestUrl = `${extaDataPath}manifest.json`;
+    const basicVariantStubsUrl = `${basicDataPath}variant-stubs.json`;
+    const reviewedRelationsUrl = "{{ '/assets/data/hanzi-reviewed-relations.json' | relative_url }}";
+    const detailPath = "{{ '/miscellanies/hanzi-random/character/' | relative_url }}";
+    const indexPath = "{{ '/miscellanies/hanzi-random/' | relative_url }}";
+    const params = new URLSearchParams(window.location.search);
+    const sampleSets = {
+      level1: [],
+      level2: ["瘴", "瘵"],
+      level3: [],
+      "8105": ["瘴", "瘵"],
+      basic: ["瘴", "瘵", "瘶"],
+      exta: ["㢓"]
+    };
+
+    const choose = (items) => {
+      if (!items.length) return "";
+      if (window.crypto?.getRandomValues) {
+        const value = new Uint32Array(1);
+        window.crypto.getRandomValues(value);
+        return items[value[0] % items.length];
+      }
+      return items[Math.floor(Math.random() * items.length)];
+    };
+
+    const requestedSet = params.get("set");
+    const requestedCharacter = params.get("char");
+    let manifestPromise;
+    let extaManifestPromise;
+    let reviewedRelationsPromise;
+    const lexiconPromises = new Map();
+    const classicalPromises = new Map();
+
+    const escapeHtml = (value = "") => String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+
+    const displayText = (value = "") => {
+      const text = String(value);
+      const punctuation = /[\u3400-\u9fff]/.test(text)
+        ? text.replace(/,\s*/g, "，").replace(/:\s*/g, "：").replace(/;\s*/g, "；").replace(/\.\s*/g, "。").replace(/\s*\/\s*/g, "／").replace(/\(\s*/g, "（").replace(/\s*\)/g, "）")
+        : text;
+      return escapeHtml(punctuation);
+    };
+
+    const linkFor = (character) => `${detailPath}?char=${encodeURIComponent(character)}`;
+
+    const isBasic = (character) => {
+      const point = character.codePointAt(0);
+      return point >= 0x4e00 && point <= 0x9fff;
+    };
+
+    const isExtA = (character) => {
+      const point = character.codePointAt(0);
+      return point >= 0x3400 && point <= 0x4dbf;
+    };
+
+    const levelOf = (index) => {
+      if (index <= 3500) return "一级字";
+      if (index <= 6500) return "二级字";
+      return "三级字";
+    };
+
+    const baseEntry = (character, record, category = "CJK Basic") => {
+      const categories = [category];
+      if (record.tgh) {
+        categories.push(levelOf(record.tgh), `8105：${record.tgh}`);
+      } else {
+        categories.push("纲外");
+      }
+      if (record.totalStrokes) categories.push(`${record.totalStrokes}画`);
+
+      return {
+        character,
+        codepoint: `U+${character.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}`,
+        ids: record.radicalStroke ? `部首笔画 ${record.radicalStroke}` : "构形待校",
+        categories,
+        readings: [
+          { label: "普通话", value: record.mandarin || "—" },
+          { label: "反切", value: record.fanqie || "—" },
+          { label: "古音", value: record.ancient || "—" },
+        ],
+        // Unihan's kDefinition is English. Do not present it as a verified
+        // Chinese dictionary definition; retain it in the source data for
+        // future editorial work instead.
+        definitions: ["现代汉语释义尚待校订；可参阅下方字书内容及资料来源。"],
+        variants: record.variants || [],
+        shuowen: { text: "本字的《说文解字》正文待校订。" },
+        kangxi: { text: record.kangxiIndex ? `《康熙字典》索引：${record.kangxiIndex}。正文待校订。` : "《康熙字典》正文待校订。" },
+        sources: [{
+          label: "Unicode Unihan 18.0.0",
+          url: "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+          note: "码位、部首笔画、读音、反切、基础释义和异体关系",
+        }],
+      };
+    };
+
+    const variantStubEntry = (character, record) => ({
+      character,
+      codepoint: record.codepoint,
+      ids: record.category,
+      categories: [record.category, "异体字形"],
+      readings: [{ label: "普通话", value: "—" }, { label: "反切", value: "—" }, { label: "古音", value: "—" }],
+      definitions: ["这是基本区字条关联的异体字形，基础资料待接入。"],
+      variants: [],
+      shuowen: { text: "本字的《说文解字》正文待校订。" },
+      kangxi: { text: "《康熙字典》正文待校订。" },
+      sources: [{ label: "Unicode Unihan 18.0.0", url: "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip", note: "异体关系" }],
+    });
+
+    const reviewedStubEntry = (character, record = {}) => ({
+      character,
+      codepoint: `U+${character.codePointAt(0).toString(16).toUpperCase()}`,
+      ids: "构形待校",
+      categories: ["CJK Ext B", "字书参照字形"],
+      readings: [{ label: "普通话", value: "—" }, { label: "反切", value: "—" }, { label: "古音", value: "—" }],
+      definitions: ["本字与已校订字头的关系已核对；本字的独立释义待补。"],
+      variants: [],
+      shuowen: { text: record.shuowen || "本字的《说文解字》正文待校订。" },
+      kangxi: record.kangxiLines?.length
+        ? { lines: record.kangxiLines }
+        : { text: "《康熙字典》正文待校订。" },
+    });
+
+    const standardEntry = (character, index) => ({
+      character,
+      codepoint: `U+${character.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}`,
+      ids: "构形待校",
+      categories: ["通用规范汉字表", levelOf(index), `8105：${index}`],
+      readings: [{ label: "普通话", value: "—" }, { label: "反切", value: "—" }, { label: "古音", value: "—" }],
+      definitions: ["本字已纳入《通用规范汉字表（2013）》，详细字书资料待接入。"],
+      variants: [],
+      shuowen: { text: "本字的《说文解字》正文待校订。" },
+      kangxi: { text: "《康熙字典》正文待校订。" },
+      sources: [{ label: "通用规范汉字表（2013）", url: "https://www.moe.gov.cn/jyb_xwfb/s5147/201308/t20130828_156388.html", note: "字表分级与编号" }],
+    });
+
+    const loadManifest = () => {
+      if (!manifestPromise) {
+        manifestPromise = fetch(basicManifestUrl).then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        });
+      }
+      return manifestPromise;
+    };
+
+    const loadReviewedRelations = () => {
+      if (!reviewedRelationsPromise) {
+        reviewedRelationsPromise = fetch(reviewedRelationsUrl).then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        });
+      }
+      return reviewedRelationsPromise;
+    };
+
+    const loadExtAManifest = () => {
+      if (!extaManifestPromise) {
+        extaManifestPromise = fetch(extaManifestUrl).then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        });
+      }
+      return extaManifestPromise;
+    };
+
+    const loadDetailedEntry = async (character) => {
+      const key = (character.codePointAt(0) >> 8).toString(16);
+      if (!lexiconPromises.has(key)) {
+        lexiconPromises.set(key, fetch(`${lexiconDataPath}${key}.json`).then(async (response) => {
+          if (response.status === 404) return { entries: {} };
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        }));
+      }
+      const chunk = await lexiconPromises.get(key);
+      return chunk.entries[character] || null;
+    };
+
+    const loadClassicalEntry = async (character) => {
+      const dataPath = isBasic(character) ? classicalDataPath : isExtA(character) ? extaClassicalDataPath : "";
+      if (!dataPath) return null;
+      const key = (character.codePointAt(0) >> 8).toString(16).padStart(2, "0");
+      const cacheKey = `${dataPath}${key}`;
+      if (!classicalPromises.has(cacheKey)) {
+        classicalPromises.set(cacheKey, fetch(`${dataPath}${key}.json`).then(async (response) => {
+          if (response.status === 404) return { entries: {} };
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        }));
+      }
+      const chunk = await classicalPromises.get(cacheKey);
+      return chunk.entries[character] || null;
+    };
+
+    const mergeDetailedEntry = (entry, detailed) => {
+      if (!detailed) return entry;
+      const isBasicEntry = entry.categories.includes("CJK Basic");
+      const merged = {
+        ...entry,
+        readings: entry.readings.map((reading) => (
+          reading.label === "普通话" && detailed.mandarin && detailed.mandarin !== "—"
+            ? { ...reading, value: detailed.mandarin }
+            : reading
+        )),
+        definitions: detailed.definitions?.length ? detailed.definitions : entry.definitions,
+      };
+      // CJK Basic has a newer, dedicated classical layer.  The 273 General
+      // Standard characters outside Basic instead rely on this clean 8105
+      // layer, which has already excluded corrupted source strings.
+      if (isBasicEntry) return merged;
+      return {
+        ...merged,
+        shuowen: detailed.coverage?.shuowen
+          ? { text: detailed.shuowen }
+          : { text: "当前接入的《说文解字》底本未见本字或可直接对应的异体字头。" },
+        kangxi: detailed.coverage?.kangxi
+          ? { lines: detailed.kangxiLines }
+          : { text: "当前接入的可靠《康熙字典》底本未见本字或可直接对应的异体字头。" },
+      };
+    };
+
+    const mergeClassicalEntry = (entry, classical) => {
+      if (!classical) return entry;
+      return {
+        ...entry,
+        shuowen: classical.shuowen
+          ? { text: classical.shuowen }
+          : classical.shuowenStatus
+            ? { text: classical.shuowenStatus }
+            : entry.shuowen,
+        kangxi: classical.kangxiLines?.length
+          ? { lines: classical.kangxiLines }
+          : classical.kangxiStatus
+            ? { text: classical.kangxiStatus }
+            : entry.kangxi,
+        kangxiSource: classical.kangxiSource || "",
+      };
+    };
+
+    const mergeReviewedRelations = (entry, reviewed) => {
+      const seen = new Set([entry.character, ...entry.variants.map((variant) => variant.character)]);
+      const additions = (reviewed.entries[entry.character] || []).filter((variant) => {
+        if (seen.has(variant.character)) return false;
+        seen.add(variant.character);
+        return true;
+      });
+      return { ...entry, variants: [...entry.variants, ...additions] };
+    };
+
+    const loadBasicEntry = async (character) => {
+      if (isBasic(character)) {
+        const key = (character.codePointAt(0) >> 8).toString(16).padStart(2, "0");
+        const response = await fetch(`${basicDataPath}${key}.json`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const chunk = await response.json();
+        return chunk.entries[character] ? baseEntry(character, chunk.entries[character]) : null;
+      }
+
+      if (isExtA(character)) {
+        const key = (character.codePointAt(0) >> 8).toString(16).padStart(2, "0");
+        const response = await fetch(`${extaDataPath}${key}.json`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const chunk = await response.json();
+        return chunk.entries[character] ? baseEntry(character, chunk.entries[character], "CJK Ext A") : null;
+      }
+
+      const manifest = await loadManifest();
+      const standardIndex = Array.from(manifest.pools["8105"] || "").indexOf(character);
+      if (standardIndex !== -1) return standardEntry(character, standardIndex + 1);
+
+      const response = await fetch(basicVariantStubsUrl);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const stubs = await response.json();
+      if (stubs.entries[character]) return variantStubEntry(character, stubs.entries[character]);
+      const reviewed = await loadReviewedRelations();
+      return reviewed.entries[character] ? reviewedStubEntry(character, reviewed.stubs?.[character]) : null;
+    };
+
+    const poolFor = async (set) => {
+      if (set === "exta") {
+        const manifest = await loadExtAManifest();
+        return Array.from(manifest.pools.exta || "");
+      }
+      const manifest = await loadManifest();
+      return Array.from(manifest.pools[set] || "");
+    };
+
+    const render = (entry) => {
+      document.title = `${entry.character} · 汉字条件随机 · Nicolas Keng`;
+      const readings = entry.readings
+        .filter((reading) => ["普通话", "反切", "古音"].includes(reading.label))
+        .map((reading) => `<div><dt>${displayText(reading.label)}</dt><dd>${displayText(reading.value)}</dd></div>`)
+        .join("");
+      const categories = entry.categories.map((value) => `<span class="hanzi-entry__tag">${displayText(value)}</span>`).join("");
+      const definitions = entry.definitions.map((definition) => `<li>${displayText(definition)}</li>`).join("");
+      const variants = [
+        `<a class="hanzi-entry__inline-variant" href="${linkFor(entry.character)}">${displayText(entry.character)}</a>`,
+        ...entry.variants
+          .map((variant) => `<a class="hanzi-entry__inline-variant" href="${linkFor(variant.character)}">${displayText(variant.character)} <em>（${displayText(variant.relation)}）</em></a>`)
+      ].join("");
+      const characterQuery = encodeURIComponent(entry.character);
+      const sources = [
+        { label: "Unicode Unihan 18.0.0", url: "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip" },
+        { label: "异体字字典", url: `https://dict.variants.moe.edu.tw/search.jsp?QTP=0&WORD=${characterQuery}` },
+        { label: "字统", url: `https://zi.tools/${characterQuery}` },
+        { label: "汉典", url: `https://www.zdic.net/hans/${characterQuery}` },
+      ];
+      if (entry.character === "㽏") {
+        sources.push({ label: "重庆市民政局 · 㽏井河", url: "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202409/t20240930_13676869.html" });
+      }
+      const sourceLinks = sources.map((source) => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)}</a></li>`).join("");
+      const kangxi = Array.isArray(entry.kangxi.lines)
+        ? `<div class="hanzi-entry__source-lines">${entry.kangxi.lines.map((line) => `<p>${displayText(line)}</p>`).join("")}</div>`
+        : `<p class="hanzi-entry__source-text">${displayText(entry.kangxi.text)}</p>`;
+      const rerollSet = requestedSet
+        || (entry.categories.includes("CJK Basic") ? "basic" : entry.categories.includes("CJK Ext A") ? "exta" : "8105");
+
+      root.innerHTML = `
+        <div class="hanzi-entry__hero">
+          <div class="hanzi-entry__glyph-panel">
+            <span class="hanzi-entry__glyph" lang="zh-Hans">${escapeHtml(entry.character)}</span>
+            <div class="hanzi-entry__codepoint"><strong>${escapeHtml(entry.codepoint)} · ${escapeHtml(entry.ids)}</strong> · <button class="hanzi-entry__copy" type="button" data-hanzi-copy>复制</button></div>
+            <div class="hanzi-entry__meta">${categories}</div>
+          </div>
+          <div class="hanzi-entry__summary">
+            <div class="hanzi-entry__summary-heading">
+              <h2>字形和读音</h2>
+              <button class="hanzi-entry__reroll" type="button" data-hanzi-reroll>重新随机</button>
+            </div>
+            <dl class="hanzi-entry__readings">${readings}</dl>
+            <dl class="hanzi-entry__variant-row"><dt>异体及相关字形</dt><dd>${variants}</dd></dl>
+            <h2>具体释义</h2>
+            <ol class="hanzi-entry__definitions">${definitions}</ol>
+          </div>
+        </div>
+
+        <section class="hanzi-entry__section">
+          <h2>《说文解字》</h2>
+          <p class="hanzi-entry__source-text">${displayText(entry.shuowen.text)}</p>
+        </section>
+
+        <section class="hanzi-entry__section">
+          <h2>《康熙字典》</h2>
+          ${kangxi}
+        </section>
+
+        <section class="hanzi-entry__section">
+          <h2>资料来源</h2>
+          <ul class="hanzi-entry__sources">${sourceLinks}</ul>
+          <p class="hanzi-entry__source-text"><a href="https://github.com/NicolasKeng/NicolasKeng.github.io#汉字条件随机" target="_blank" rel="noopener noreferrer">字书底本、文本改动与许可说明</a></p>
+        </section>
+
+        <div class="hanzi-entry__footer">
+          <a href="${indexPath}">← 返回汉字条件随机</a>
+        </div>`;
+
+      root.querySelector("[data-hanzi-reroll]")?.addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        if (!rerollSet) return;
+        button.disabled = true;
+        button.textContent = "正在随机";
+        try {
+          const pool = await poolFor(rerollSet);
+          if (!pool.length) throw new Error("字库为空");
+          window.location.href = `${linkFor(choose(pool))}&set=${encodeURIComponent(rerollSet)}`;
+        } catch {
+          button.disabled = false;
+          button.textContent = "重新随机";
+        }
+      });
+
+      root.querySelector("[data-hanzi-copy]")?.addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(entry.character);
+          } else {
+            const textarea = document.createElement("textarea");
+            textarea.value = entry.character;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            textarea.remove();
+          }
+          button.textContent = "已复制";
+        } catch {
+          button.textContent = "复制失败";
+        }
+        window.setTimeout(() => { button.textContent = "复制"; }, 1600);
+      });
+    };
+
+    fetch(dataUrl)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then(async (data) => {
+        const selectedCharacter = requestedCharacter
+          || (requestedSet ? choose(await poolFor(requestedSet)) : "")
+          || (requestedSet ? "" : "瘴");
+        // These early relation-only samples must not hide the fuller dictionary records.
+        const sampleEntry = ["障", "嗽", "嗍"].includes(selectedCharacter) ? null : data.entries[selectedCharacter];
+        const baseEntry = sampleEntry || await loadBasicEntry(selectedCharacter);
+        const entry = !baseEntry
+          ? null
+          : sampleEntry
+            ? baseEntry
+            : mergeClassicalEntry(
+              mergeDetailedEntry(baseEntry, await loadDetailedEntry(selectedCharacter)),
+              await loadClassicalEntry(selectedCharacter),
+            );
+        if (!entry) {
+          const message = requestedSet
+            ? "这个类型暂时没有可用字条。"
+            : `字库中还没有“${escapeHtml(selectedCharacter)}”的字条。`;
+          root.innerHTML = `<div class="hanzi-entry__error"><p>${message}</p><p><a href="${indexPath}">返回随机入口</a></p></div>`;
+          return;
+        }
+        render(mergeReviewedRelations(entry, await loadReviewedRelations()));
+      })
+      .catch((error) => {
+        root.innerHTML = `<div class="hanzi-entry__error"><p>字条数据载入失败：${escapeHtml(error.message)}</p><p><a href="${indexPath}">返回随机入口</a></p></div>`;
+      });
+  })();
+</script>
